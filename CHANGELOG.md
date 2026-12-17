@@ -1,6 +1,20 @@
 # CHANGELOG - SCOM Motor de Elegibilidade
 
 Este documento regista as modificações estruturais, implementações e decisões arquiteturais do projeto.
+
+## [Em andamento] — `feat/aprimoramento-interface-usuario`
+
+### Adicionado
+- Documentação de acompanhamento da evolução da interface do cliente em `docs/EVOLUCAO_INTERFACE_USUARIO.md`.
+- Seção "Como o UNILEGI ajuda você." na página inicial com 3 ilustrações otimizadas em `.webp` (fundo transparente) e destaque suave de seleção.
+- Central de avisos por perfil (`ESTUDANTE`, `COORDENADOR`, `DIRETOR`) na zona neutra de oportunidades quando o usuário já está autenticado.
+- Rodapé institucional com modais nativos (`<dialog>`) de Termos de Uso e Política de Privacidade (LGPD) e menu responsivo para mobile.
+
+### Alterado
+- Reorganizados os assets da página inicial em `public/assets/img/index/` e `public/assets/img/index/tutorial/em_uso/`.
+- Corrigida a ordem de carregamento entre `@vite` e `public/assets/css/styles.css` e isolada a classe `.home-cabecalho-secao` para preservar a compatibilidade com `painel.css`.
+- Atualizado o `README.md` para alinhar o escopo real da v1.0.0 e referenciar a documentação da evolução de interface.
+
 ### [feat/ai-edital-import] - 2026-11-22
 - **Painel da Diretoria (`GestaoUsuarioController` e `dashboard_diretor.blade.php`):** Refatoração do controller em métodos dedicados, inclusão de filtros por prefixo/grupo alfabético (atalhos A–Z e campo livre) e ordenação crescente/decrescente (data de adição e alfabética) para Estudantes e Equipe, legenda explicativa da pontuação (`PTS`) sincronizada com os pesos do backend, e navegação da Auditoria por data específica (calendário, setas de dia anterior/próximo, botão *Hoje* e agrupamento diário).
 - **Refinamentos de UI:** Favicon `favicon-uniele.jpg` recortado para maior nitidez, aumento do logo no cabeçalho da Diretoria, correção definitiva de contraste no `:hover` dos botões e eliminação dos falsos positivos de linter no Blade.

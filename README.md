@@ -11,20 +11,20 @@ O resultado do motor é uma **triagem preliminar explicável**. Não representa 
 - **Diretoria:** administração de perfis de estudante/coordenador e situação das contas.
 - **Motor:** avaliação dos critérios cadastrados, vigência e pendências, com alertas logísticos separados.
 
-## Escopo e limitações
-
+#### Escopo e limitações
 **O que o sistema faz:**
-- Cadastro e autenticação de estudantes com controle de acesso por perfil (`ESTUDANTE`, `COORDENADOR`, `DIRETOR`).
-- Armazenamento da ficha socioeconômica e de mobilidade (com `raca_cor` criptografada em repouso).
-- Gestão completa de editais pela Coordenação (rascunho, edição, publicação, arquivamento e retificação versionada de regras com histórico auditável).
-- Triagem preliminar explicável cruzando os dados declarados com critérios objetivos das regras ativas, separando alertas logísticos (distância, mobilidade e moradia) e exibindo visualização geográfica no mapa.
-- Administração de contas pela Diretoria (promoção/rebaixamento entre Estudante e Coordenador e suspensão/reativação de contas).
+* Cadastro e autenticação de estudantes com controle de acesso por perfil (`ESTUDANTE`, `COORDENADOR`, `DIRETOR`).
+* Armazenamento da ficha socioeconômica e de mobilidade (com `raca_cor` criptografada em repouso).
+* Gestão completa de editais pela Coordenação (rascunho, edição, publicação, arquivamento, retificação versionada de regras com histórico auditável e leitura assistida de PDFs via IA local com revisão humana obrigatória).
+* Triagem preliminar explicável cruzando os dados declarados com critérios objetivos das regras ativas, separando alertas logísticos (distância, mobilidade e moradia) e exibindo visualização geográfica no mapa.
+* Administração de contas pela Diretoria (promoção/rebaixamento entre Estudante e Coordenador, suspensão/reativação de contas e trilha de auditoria).
 
-**O que está fora do escopo atual:**
-- Garantia de aprovação, cálculo probabilístico ou substituição da leitura do edital oficial.
-- Inscrição direta nos processos seletivos das universidades ou envio de documentos comprobatórios.
-- Recuperação de senha por e-mail (ainda não configurada).
-- Extração automática de editais por IA e governança colegiada (`50% + 1`) entre Diretores (planejados para branches futuras).
+**O que está fora do escopo atual (em evolução):**
+* Garantia de aprovação, cálculo probabilístico ou substituição da leitura do edital oficial.
+* Inscrição direta nos processos seletivos das universidades ou envio de documentos comprobatórios.
+* Recuperação de senha por e-mail (ainda não configurada).
+* Persistência de favoritos, seção de comentários moderados, reporte de erros e deduplicação semântica de editais por embeddings (planejados em etapas; acompanhe a evolução da interface em [docs/EVOLUCAO_INTERFACE_USUARIO.md](docs/EVOLUCAO_INTERFACE_USUARIO.md)).
+* Governança colegiada (50% + 1) entre Diretores.
 
 ## Tecnologias
 
