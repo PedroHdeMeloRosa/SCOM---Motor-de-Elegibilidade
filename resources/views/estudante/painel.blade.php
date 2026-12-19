@@ -38,17 +38,20 @@
 
     <!-- Navbar Superior -->
     <header class="navbar">
-        <div class="logo">
+        <a href="{{ route('home') }}" class="logo" title="Voltar à página inicial sem sair da conta">
             <img src="{{ asset('assets/img/UNIELEGI LOGO 2026.svg') }}" alt="Logo UNILEGI" class="logo-img" style="height: 45px;">
-            <span>UNILEGI | Estudante</span>
-        </div>
-        <nav>
+            <span style="font-size: 1.25rem; font-weight: 800; letter-spacing: 0.03em; color: var(--azul-escuro);">UNILEGI | Estudante</span>
+        </a>
+        <nav aria-label="Navegação do painel do estudante">
             <ul>
-                <li><a href="#" onclick="trocarAba('aba-dashboard')">Visão Geral & Mapa</a></li>
-                <li><a href="#" onclick="trocarAba('aba-historico')">Histórico & Filtros</a></li>
-                <li><a href="#" onclick="trocarAba('aba-ficha')">Minha Ficha Socioeconômica</a></li>
-                <li><button onclick="fazerLogout()" class="btn-primario"
-                        style="background:#dc3545; color:white; padding: 6px 15px;">Sair</button></li>
+                <li><a href="{{ route('home') }}">Início</a></li>
+                <li><a href="#" onclick="trocarAba('aba-dashboard'); return false;">Visão Geral &amp; Mapa</a></li>
+                <li><a href="#" onclick="trocarAba('aba-historico'); return false;">Histórico &amp; Filtros</a></li>
+                <li><a href="#" onclick="trocarAba('aba-ficha'); return false;">Minha Ficha Socioeconômica</a></li>
+                <li>
+                    <button type="button" onclick="fazerLogout()" class="btn-primario"
+                        style="background:#dc3545; color:white; padding: 6px 15px;">Sair</button>
+                </li>
             </ul>
         </nav>
     </header>

@@ -76,6 +76,33 @@
             font-weight: 500;
         }
 
+        .cabecalho-marca-link {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.cabecalho-marca-link:hover {
+    opacity: 0.88;
+}
+
+.btn-inicio-topo {
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid currentColor;
+    opacity: 0.88;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-inicio-topo:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
         .btn-sair {
             background: transparent;
             color: #fff;
@@ -731,14 +758,15 @@
 <body>
 
     <header class="cabecalho">
-        <div class="cabecalho-marca">
+        <a href="{{ route('home') }}" class="cabecalho-marca cabecalho-marca-link" title="Voltar à página inicial sem sair da conta">
             <img src="{{ asset('assets/img/UNIELEGI LOGO 2026 diretor.svg') }}" alt="Logo Diretoria UNIELEGI" class="cabecalho-logo">
             <div>
                 <strong>SCOM · Diretoria</strong>
                 <small>Governança, inteligência de vagas e auditoria</small>
             </div>
-        </div>
+        </a>
         <div class="cabecalho-usuario">
+            <a href="{{ route('home') }}" class="btn-inicio-topo" title="Ir para a página inicial">Início</a>
             <span>{{ auth()->user()->nome }}</span>
             <form method="POST" action="{{ route('logout') }}" style="margin:0;">
                 @csrf
