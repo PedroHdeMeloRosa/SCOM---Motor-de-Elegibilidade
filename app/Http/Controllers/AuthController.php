@@ -45,6 +45,8 @@ class AuthController extends Controller
             ],
         ]);
 
+        $manterConectado = $request->boolean('remember');
+
         $chaveIdentidade = 'login:conta:'.hash('sha256', $credenciais['email'].'|'.$request->ip());
         $chaveIp = 'login:ip:'.hash('sha256', (string) $request->ip());
 
@@ -79,17 +81,20 @@ class AuthController extends Controller
             // Mensagem única evita revelar se o e-mail existe ou se a conta está banida.
             return back()->withErrors([
                 'email' => 'Não foi possível autenticar com os dados informados.',
-            ])->onlyInput('email');
+            ])->onlyInput('email', 'remember');
         }
 
         RateLimiter::clear($chaveIdentidade);
         RateLimiter::clear($chaveIp);
+
         Log::info('scom.auth.login_sucesso', [
             'cadastro_id' => $usuario->id,
             'tipo_perfil' => $usuario->tipo_perfil,
+            'manter_conectado' => $manterConectado,
             'ip' => $request->ip(),
         ]);
-        Auth::login($usuario);
+
+        Auth::login($usuario, $manterConectado);
         $request->session()->regenerate();
 
         return redirect()->to($destino);
@@ -157,7 +162,7 @@ class AuthController extends Controller
             'ip' => $request->ip(),
         ]);
 
-        Auth::login($usuario);
+        Auth::login($usuario, $request->boolean('remember'));
         $request->session()->regenerate();
 
         return redirect()->route('estudante.painel');

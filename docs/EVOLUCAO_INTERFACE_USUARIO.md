@@ -22,10 +22,10 @@
   - [x] Rodapé institucional com modais nativos (`<dialog>`) de Termos de Uso e Política de Privacidade (LGPD)
   - [x] Isolamento de classe `.home-cabecalho-secao` para evitar conflito com `.cabecalho-secao` de `painel.css`
 - **Parte B — Login, Cadastro e Navegação de Retorno** *(próxima etapa antes do PR)*
-  - [ ] Atualizar caminhos dos ícones movidos para `public/assets/img/login/`
-  - [ ] Adicionar opção "Manter conectado" (sessão persistente com `remember_token`) e ponto de entrada para recuperação de senha
-  - [ ] Adicionar link de retorno para a página inicial nos painéis sem encerrar a sessão
-  - [ ] Incluir aceite/links de Termos de Uso e Política de Privacidade no cadastro
+  - [x] Atualizar caminhos dos ícones movidos para `public/assets/img/login/`
+  - [x] Adicionar opção "Manter conectado" (sessão persistente com `remember_token`) e ponto de entrada para recuperação de senha
+  - [x] Adicionar link de retorno para a página inicial nos painéis sem encerrar a sessão
+  - [x] Incluir aceite/links de Termos de Uso e Política de Privacidade no cadastro
 
 ### Etapa 2 — Página Pública do Edital e Interações *(futura)*
 - [ ] Botão de favoritar edital
@@ -44,3 +44,9 @@
 - Reorganizada a estrutura de imagens da Home (`public/assets/img/index/` e `tutorial/em_uso/passo_1.webp`, `passo_2.webp`, `passo_3.webp`).
 - Implementados os modais legais (`Termos de Uso` e `Política de Privacidade`), o menu responsivo mobile e a Central de Avisos na zona neutra para contas autenticadas.
 - Adicionada vitrine cíclica automática de 3 segundos nos 3 passos (com pausa imediata ao passar o mouse ou focar por teclado) e setas sólidas sincronizadas.
+
+### Checkpoint 2 — Autenticação, Sessão Persistente e Retorno à Home
+- Atualizados `login.blade.php` e `cadastro.blade.php` (ordem de CSS corrigida, novos ícones em `public/assets/img/login/`, feedback em tempo real do mínimo de 12 caracteres no cadastro e modais de Termos/LGPD).
+- Implementada opção "Manter conectado" (`remember`) em `AuthController.php`, utilizando a coluna `cadastros.remember_token` existente.
+- Adicionado modal informativo para "Esqueci minha senha" deixando transparente que o envio por e-mail ainda não está configurado.
+- Incluída navegação de retorno para a página inicial (`route('home')`) nos cabeçalhos dos painéis de Estudante, Coordenação e Diretoria sem encerrar a sessão.
