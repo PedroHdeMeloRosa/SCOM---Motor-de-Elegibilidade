@@ -16,7 +16,7 @@
 - **Parte A — Página Inicial (`index.blade.php`, `styles.css` e assets em `public/assets/img/index/`)**
   - [x] Refinamento visual, tipográfico e responsivo da página inicial
   - [x] Reorganização de imagens em `public/assets/img/index/` e ilustrações transparentes em `.webp` em `public/assets/img/index/tutorial/em_uso/`
-  - [x] Seção "Como o UNILEGI ajuda você." com 3 cards ilustrados e destaque suave de seleção (+15% no desktop)
+  - [x] Seção "Como o UNILEGI ajuda você." com 3 ilustrações transparentes em `.webp` (`public/assets/img/index/tutorial/em_uso/`), vitrine cíclica automática (3s), pausa sob foco/mouse, destaque suave (+15% no desktop) e conectores sólidos (`bi-arrow-right-circle-fill`)
   - [x] Texto de contexto ajustado para linguagem clara e acessível + aviso explícito de triagem preliminar
   - [x] Zona neutra de Oportunidades com Central de Avisos por perfil quando o usuário está autenticado (sem exigir logout para navegar entre Home e Painel)
   - [x] Rodapé institucional com modais nativos (`<dialog>`) de Termos de Uso e Política de Privacidade (LGPD)
@@ -43,3 +43,4 @@
 - Corrigida a ordem de carregamento entre `@vite` e `styles.css` no `<head>` para impedir sobrescrita dos estilos da página inicial.
 - Reorganizada a estrutura de imagens da Home (`public/assets/img/index/` e `tutorial/em_uso/passo_1.webp`, `passo_2.webp`, `passo_3.webp`).
 - Implementados os modais legais (`Termos de Uso` e `Política de Privacidade`), o menu responsivo mobile e a Central de Avisos na zona neutra para contas autenticadas.
+- Adicionada vitrine cíclica automática de 3 segundos nos 3 passos (com pausa imediata ao passar o mouse ou focar por teclado) e setas sólidas sincronizadas.

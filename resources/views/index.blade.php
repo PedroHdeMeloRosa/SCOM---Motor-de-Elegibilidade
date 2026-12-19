@@ -131,7 +131,7 @@
             </div>
         </section>
 
-        <!-- Como Funciona (3 Passos com Ilustrações WebP e Destaque Suave) -->
+        <!-- Como Funciona (Vitrine Cíclica 3s + Seta Sólida Bootstrap Icons) -->
         <section id="como-funciona" class="secao-passos">
             <div class="container-secao">
                 <div class="home-cabecalho-secao">
@@ -139,7 +139,7 @@
                     <p class="secao-subtitulo">Simples do começo ao fim.</p>
                 </div>
 
-                <div class="grid-passos">
+                <div class="grid-passos" data-vitrine-passos>
                     <!-- Passo 1 -->
                     <article class="card-passo" tabindex="0">
                         <div class="card-passo-topo">
@@ -158,6 +158,13 @@
                         </div>
                     </article>
 
+                    <!-- Seta sólida (Bootstrap Icons: bi-arrow-right-circle-fill) -->
+                    <div class="fluxo-seta-bi" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" class="bi bi-arrow-right-circle-fill" viewBox="0 0 16 16">
+                            <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/>
+                        </svg>
+                    </div>
+
                     <!-- Passo 2 -->
                     <article class="card-passo" tabindex="0">
                         <div class="card-passo-topo">
@@ -175,6 +182,13 @@
                             >
                         </div>
                     </article>
+
+                    <!-- Seta sólida (Bootstrap Icons: bi-arrow-right-circle-fill) -->
+                    <div class="fluxo-seta-bi" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" class="bi bi-arrow-right-circle-fill" viewBox="0 0 16 16">
+                            <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/>
+                        </svg>
+                    </div>
 
                     <!-- Passo 3 -->
                     <article class="card-passo" tabindex="0">
@@ -443,7 +457,119 @@
                 });
             }
 
-            // 2. Resumo local temporário de favoritos na Central (enquanto o back-end não injeta contagens)
+            // 2. Vitrine cíclica automática dos 3 passos (a cada 3s quando sem mouse/foco em cima)
+            const gridPassos = document.querySelector('[data-vitrine-passos]');
+            if (gridPassos) {
+                const cards = Array.from(gridPassos.querySelectorAll('.card-passo'));
+                const setas = Array.from(gridPassos.querySelectorAll('.fluxo-seta-bi'));
+                let indiceAtual = 0;
+                let timerVitrine = null;
+                let pausadoPorInteracao = false;
+                const INTERVALO_MS = 3000;
+
+                const atualizarSetas = (indice) => {
+                    setas.forEach((seta, i) => {
+                        seta.classList.toggle('is-ativa', i === indice);
+                    });
+                };
+
+                const aplicarDestaqueVitrine = (indice) => {
+                    cards.forEach((card, i) => {
+                        card.classList.toggle('is-destaque', i === indice);
+                    });
+                    atualizarSetas(indice);
+                };
+
+                const limparDestaqueVitrine = () => {
+                    cards.forEach((card) => card.classList.remove('is-destaque'));
+                };
+
+                const pararCiclo = () => {
+                    if (timerVitrine) {
+                        window.clearInterval(timerVitrine);
+                        timerVitrine = null;
+                    }
+                };
+
+                const iniciarCiclo = () => {
+                    if (pausadoPorInteracao || document.hidden || cards.length === 0) return;
+
+                    gridPassos.classList.remove('hover-ativo');
+                    gridPassos.classList.add('modo-vitrine');
+                    aplicarDestaqueVitrine(indiceAtual);
+
+                    pararCiclo();
+                    timerVitrine = window.setInterval(() => {
+                        indiceAtual = (indiceAtual + 1) % cards.length;
+                        aplicarDestaqueVitrine(indiceAtual);
+                    }, INTERVALO_MS);
+                };
+
+                cards.forEach((card, indice) => {
+                    card.addEventListener('mouseenter', () => {
+                        pausadoPorInteracao = true;
+                        indiceAtual = indice;
+                        pararCiclo();
+                        gridPassos.classList.remove('modo-vitrine');
+                        gridPassos.classList.add('hover-ativo');
+                        limparDestaqueVitrine();
+                        atualizarSetas(indice);
+                    });
+
+                    card.addEventListener('mouseleave', (evento) => {
+                        const proximoCard = evento.relatedTarget?.closest?.('.card-passo');
+                        const foiParaOutroCard = Boolean(proximoCard && cards.includes(proximoCard));
+                        const temCardFocado = cards.some((c) => c === document.activeElement);
+
+                        if (!foiParaOutroCard && !temCardFocado) {
+                            pausadoPorInteracao = false;
+                            iniciarCiclo();
+                        }
+                    });
+
+                    card.addEventListener('focusin', () => {
+                        pausadoPorInteracao = true;
+                        indiceAtual = indice;
+                        pararCiclo();
+                        gridPassos.classList.remove('modo-vitrine');
+                        gridPassos.classList.add('hover-ativo');
+                        limparDestaqueVitrine();
+                        atualizarSetas(indice);
+                    });
+
+                    card.addEventListener('focusout', (evento) => {
+                        const proximoCard = evento.relatedTarget?.closest?.('.card-passo');
+                        const focoEmOutroCard = Boolean(proximoCard && cards.includes(proximoCard));
+                        const algumCardEmHover = cards.some((c) => c.matches(':hover'));
+
+                        if (!focoEmOutroCard && !algumCardEmHover) {
+                            pausadoPorInteracao = false;
+                            iniciarCiclo();
+                        }
+                    });
+                });
+
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) {
+                        pararCiclo();
+                    } else if (!pausadoPorInteracao) {
+                        iniciarCiclo();
+                    }
+                });
+
+                // Se o mouse já estiver sobre algum card ao carregar, respeita o hover; senão inicia a vitrine
+                const indiceJaEmHover = cards.findIndex((c) => c.matches(':hover'));
+                if (indiceJaEmHover >= 0) {
+                    pausadoPorInteracao = true;
+                    indiceAtual = indiceJaEmHover;
+                    gridPassos.classList.add('hover-ativo');
+                    atualizarSetas(indiceJaEmHover);
+                } else {
+                    iniciarCiclo();
+                }
+            }
+
+            // 3. Resumo local temporário de favoritos na Central (enquanto o back-end não injeta contagens)
             const resumoFavoritos = document.getElementById('homeFavoritosResumo');
             const userIdMeta = document.querySelector('meta[name="scom-user-id"]')?.content?.trim();
             if (resumoFavoritos && userIdMeta) {
@@ -460,7 +586,7 @@
                 }
             }
 
-            // 3. Modais institucionais (Termos e Privacidade)
+            // 4. Modais institucionais (Termos e Privacidade)
             document.querySelectorAll('[data-modal-open]').forEach((botao) => {
                 botao.addEventListener('click', () => {
                     const modal = document.getElementById(botao.dataset.modalOpen);

@@ -5,6 +5,7 @@ Este documento regista as modificações estruturais, implementações e decisõ
 ## [Em andamento] — `feat/aprimoramento-interface-usuario`
 
 ### Adicionado
+- Seção "Como o UNILEGI ajuda você." na página inicial com 3 ilustrações transparentes em `.webp`, vitrine cíclica automática (3s), destaque suave de seleção (+15%) e conectores sólidos sincronizados.
 - Documentação de acompanhamento da evolução da interface do cliente em `docs/EVOLUCAO_INTERFACE_USUARIO.md`.
 - Seção "Como o UNILEGI ajuda você." na página inicial com 3 ilustrações otimizadas em `.webp` (fundo transparente) e destaque suave de seleção.
 - Central de avisos por perfil (`ESTUDANTE`, `COORDENADOR`, `DIRETOR`) na zona neutra de oportunidades quando o usuário já está autenticado.

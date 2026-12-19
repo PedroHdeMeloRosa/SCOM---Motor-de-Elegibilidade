@@ -316,19 +316,42 @@ button:focus-visible {
 }
 
 /* =========================================
-   COMO FUNCIONA (3 PASSOS — DESTAQUE SUAVE +15%)
+   COMO FUNCIONA (VITRINE CÍCLICA 3s + SETA SÓLIDA BOOTSTRAP)
    ========================================= */
 .secao-passos {
     padding: 80px 5% 96px 5%;
     background-color: var(--cinza-fundo);
+    overflow-x: clip;
 }
 
 .grid-passos {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr) 60px minmax(0, 1fr);
+    gap: 12px;
     align-items: stretch;
-    padding: 18px 0;
+    padding: 24px 0;
+}
+
+/* Seta sólida Bootstrap Icons (bi-arrow-right-circle-fill) */
+.fluxo-seta-bi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--azul-primario);
+    opacity: 0.42;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.48s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fluxo-seta-bi svg {
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(0, 68, 136, 0.16));
+}
+
+.fluxo-seta-bi.is-ativa {
+    opacity: 0.95;
+    transform: translateX(3px) scale(1.08);
 }
 
 .card-passo {
@@ -347,14 +370,14 @@ button:focus-visible {
     will-change: transform;
     z-index: 1;
     transition:
-        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.48s cubic-bezier(0.16, 1, 0.3, 1),
-        background 0.48s ease,
-        border-color 0.48s ease,
-        opacity 0.48s ease;
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.55s ease,
+        border-color 0.55s ease,
+        opacity 0.55s ease;
 }
 
-/* Reflexo claro sutil deslizando no card ao selecionar */
+/* Reflexo claro sutil: só anima na entrada do destaque (sem voltar ao contrário) */
 .card-passo::after {
     content: "";
     position: absolute;
@@ -370,17 +393,18 @@ button:focus-visible {
     );
     transform: skewX(-18deg);
     pointer-events: none;
-    transition: left 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: none;
 }
 
-/* Suaviza levemente os cards não selecionados sem escurecer */
-.grid-passos:hover .card-passo:not(:hover),
-.grid-passos:focus-within .card-passo:not(:focus-within) {
+/* Cards não selecionados recuam suavemente (tanto na vitrine quanto no hover) */
+.grid-passos.modo-vitrine .card-passo:not(.is-destaque),
+.grid-passos.hover-ativo .card-passo:not(:hover):not(:focus-visible) {
     opacity: 0.72;
     transform: scale(0.97);
 }
 
-/* Estado selecionado: +15% de proporção, fundo branco iluminado e sombra clara */
+/* Card em destaque (+15%): funciona na vitrine automática e no hover/foco manual */
+.card-passo.is-destaque,
 .card-passo:hover,
 .card-passo:focus-visible {
     opacity: 1 !important;
@@ -395,9 +419,11 @@ button:focus-visible {
     outline: none;
 }
 
+.card-passo.is-destaque::after,
 .card-passo:hover::after,
 .card-passo:focus-visible::after {
     left: 145%;
+    transition: left 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .passo-numero {
@@ -412,9 +438,10 @@ button:focus-visible {
     font-weight: 800;
     font-size: 1rem;
     margin-bottom: 14px;
-    transition: background-color 0.4s ease, color 0.4s ease, transform 0.4s ease;
+    transition: background-color 0.45s ease, color 0.45s ease, transform 0.45s ease;
 }
 
+.card-passo.is-destaque .passo-numero,
 .card-passo:hover .passo-numero,
 .card-passo:focus-visible .passo-numero {
     background-color: var(--azul-primario);
@@ -427,9 +454,10 @@ button:focus-visible {
     font-size: 1.12rem;
     font-weight: 700;
     margin-bottom: 8px;
-    transition: color 0.4s ease;
+    transition: color 0.45s ease;
 }
 
+.card-passo.is-destaque h3,
 .card-passo:hover h3,
 .card-passo:focus-visible h3 {
     color: var(--azul-primario);
@@ -459,9 +487,10 @@ button:focus-visible {
     object-fit: contain;
     display: block;
     filter: drop-shadow(0 6px 14px rgba(148, 163, 184, 0.18));
-    transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), filter 0.48s ease;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s ease;
 }
 
+.card-passo.is-destaque .img-tutorial,
 .card-passo:hover .img-tutorial,
 .card-passo:focus-visible .img-tutorial {
     transform: scale(1.04);
@@ -934,29 +963,27 @@ footer,
 }
 
 /* =========================================
-   ACESSIBILIDADE DE MOVIMENTO E RESPONSIVIDADE
+   RESPONSIVIDADE
    ========================================= */
-@media (prefers-reduced-motion: reduce) {
-    .card-passo,
-    .card-passo::before,
-    .card-passo::after,
-    .canto-selecao,
-    .img-tutorial {
-        transition: none !important;
-    }
-
-    .card-passo:hover,
-    .card-passo:focus-visible {
-        transform: none;
-    }
-}
-
 @media (max-width: 960px) {
     .grid-passos,
     .contexto {
         grid-template-columns: 1fr;
     }
 
+    .fluxo-seta-bi {
+        height: 40px;
+    }
+
+    .fluxo-seta-bi svg {
+        transform: rotate(90deg);
+    }
+
+    .fluxo-seta-bi.is-ativa {
+        transform: translateY(3px) scale(1.08);
+    }
+
+    .card-passo.is-destaque,
     .card-passo:hover,
     .card-passo:focus-visible {
         transform: scale(1.03);
