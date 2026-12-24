@@ -385,12 +385,10 @@ button:focus-visible {
     left: -135%;
     width: 60%;
     height: 140%;
-    background: linear-gradient(
-        115deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.65) 50%,
-        transparent 100%
-    );
+    background: linear-gradient(115deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.65) 50%,
+            transparent 100%);
     transform: skewX(-18deg);
     pointer-events: none;
     transition: none;
@@ -490,11 +488,23 @@ button:focus-visible {
     transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s ease;
 }
 
-.card-passo.is-destaque .img-tutorial,
-.card-passo:hover .img-tutorial,
-.card-passo:focus-visible .img-tutorial {
-    transform: scale(1.04);
-    filter: drop-shadow(0 12px 22px rgba(148, 163, 184, 0.28));
+/* Otimização de FPS para vídeos dentro dos cards */
+.video-tutorial {
+    border-radius: 10px;
+    background-color: transparent;
+    pointer-events: none;
+    filter: none !important;
+    transition: none !important;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+.card-passo.is-destaque .video-tutorial,
+.card-passo:hover .video-tutorial,
+.card-passo:focus-visible .video-tutorial {
+    transform: translateZ(0);
+    filter: none !important;
 }
 
 /* =========================================
@@ -570,6 +580,7 @@ button:focus-visible {
     font-size: 0.94rem;
     line-height: 1.6;
 }
+
 
 /* =========================================
    ZONA NEUTRA: OPORTUNIDADES E CENTRAL DE NOTIFICAÇÕES
@@ -732,9 +743,17 @@ button:focus-visible {
     margin-top: 7px;
 }
 
-.ponto-azul { background-color: var(--azul-primario); }
-.ponto-alerta { background-color: #d97706; }
-.ponto-verde { background-color: #16a34a; }
+.ponto-azul {
+    background-color: var(--azul-primario);
+}
+
+.ponto-alerta {
+    background-color: #d97706;
+}
+
+.ponto-verde {
+    background-color: #16a34a;
+}
 
 .central-rodape {
     padding: 14px 28px;
@@ -826,9 +845,18 @@ select {
     margin-bottom: 15px;
 }
 
-.tag-alta { background-color: var(--tag-alta); }
-.tag-media { background-color: var(--tag-media); color: var(--texto-escuro); }
-.tag-baixa { background-color: var(--tag-baixa); }
+.tag-alta {
+    background-color: var(--tag-alta);
+}
+
+.tag-media {
+    background-color: var(--tag-media);
+    color: var(--texto-escuro);
+}
+
+.tag-baixa {
+    background-color: var(--tag-baixa);
+}
 
 /* =========================================
    FOOTER INSTITUCIONAL
@@ -966,6 +994,7 @@ footer,
    RESPONSIVIDADE
    ========================================= */
 @media (max-width: 960px) {
+
     .grid-passos,
     .contexto {
         grid-template-columns: 1fr;
