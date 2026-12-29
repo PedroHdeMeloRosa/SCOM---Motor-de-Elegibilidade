@@ -4,6 +4,13 @@ Este documento registra as modificações estruturais, implementações e decis�
 
 ---
 
+## [24/12/2026] — `feat/aprimoramento-interface-usuario - etapa 1 (vídeos da vitrine)`
+
+### Alterado
+- Substituídas as ilustrações estáticas dos 3 passos da seção "Como o UNILEGI ajuda você." em `index.blade.php` por animações em vídeo sem som (`.webm` / `.mp4` em `public/assets/img/index/tutorial/em_uso_videos/`), mantendo os `.webp` como `poster` e fallback.
+- Ajustado o ciclo da vitrine automática e a pausa controlada dos vídeos de 3s para **6 segundos** (`INTERVALO_MS` e `DURACAO_VIDEO_MS`), reiniciando a reprodução apenas quando o card expande.
+- Otimizado o desempenho visual dos vídeos em `styles.css` (`.video-tutorial`), removendo `filter: drop-shadow` e zoom duplo sobre `<video>` e aplicando aceleração de camada (`translateZ(0)`) para preservar a fluidez original.
+
 ## [19/12/2026] — `feat/aprimoramento-interface-usuario - etapa 1`
 
 ### Adicionado

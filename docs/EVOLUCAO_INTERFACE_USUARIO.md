@@ -50,3 +50,7 @@
 - Implementada opção "Manter conectado" (`remember`) em `AuthController.php`, utilizando a coluna `cadastros.remember_token` existente.
 - Adicionado modal informativo para "Esqueci minha senha" deixando transparente que o envio por e-mail ainda não está configurado.
 - Incluída navegação de retorno para a página inicial (`route('home')`) nos cabeçalhos dos painéis de Estudante, Coordenação e Diretoria sem encerrar a sessão.
+
+### Checkpoint 3 — Vídeos Animados nos 3 Passos da Home
+- Integrados `passo_1`, `passo_2` e `passo_3` (`.webm`/`.mp4`) em `public/assets/img/index/tutorial/em_uso_videos/` com reprodução muda, reinício ao expandir o card e pausa automática em 6s.
+- Ciclo da vitrine ajustado para 6 segundos e aplicado ajuste de FPS em `.video-tutorial` no `styles.css`.
